@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista zakupów</title>
+</head>
+<body>
+    <form>
+        <input id="zadanie" name="zadanie">
+        <button onclick="dodaj()">Dodaj zadanie</button>
+        <ul id="zadania"></ul>
+    </form>
+</body>
+<script>
+    function dodaj(){
+        let tekst = document.getElementById("zadanie").value.trim();
+        if (tekst === "") return;
+
+        let li = document.createElement("li");
+        let span = document.createElement("span");
+        let button = document.createElement("button");
+
+        span.textContent = tekst;
+        button.textContent = "Usuń";
+
+        span.onclick = function(){
+            if(span.style.textDecoration === "line-through"){
+                span.style.textDecoration = "none";
+            }else{
+                span.style.textDecoration = "line-throught";
+            }
+
+            
+        };
+        button.onclick = function(){
+            li.remove();
+        };
+
+        li.appendChild(span);
+        li.appendChild(button);
+
+        document.getElementById("zadania").appendChild(li);
+        document.getElementById("zadanie").value = "";
+    }
+    
+</script>
+</html>
