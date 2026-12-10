@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Formularz zgloszen</title>
+</head>
+<body>
+
+    <form>
+        <label>imie:</label>
+        <input type="text" id="imie"><br><br>
+
+        <label>nazwisko:</label>
+        <input type="text" id="nazwisko"><br><br>
+
+        <label>email:</label>
+        <input type="text" id="email"><br><br>
+
+        <label>usługa:</label>
+        <select id="usluga">
+
+        <option>strona WWW</option>
+        <option>sklep internetowy</option>
+        <option>pozycjonowanie</option>
+        </select><br><br>
+        <input type="checkbox" id="regulamin">
+        <label>Akceptuję regulamin</label><br><br>
+        <button type="button" onclick="wyslij()">Wyślij</button>
+    </form>
+
+    <p id="komunikat"></p>
+
+<script>
+    function wyslij() {
+        let imie = document.getElementById("imie").value;
+        let nazwisko = document.getElementById("nazwisko").value;
+        let email = document.getElementById("email").value;
+        let usluga = document.getElementById("usluga").value;
+        let regulamin = document.getElementById("regulamin").checked;
+        let komunikat = document.getElementById("komunikat");
+
+        if (!regulamin) {
+        komunikat.style.color = "red";
+        komunikat.innerHTML = "Musisz zaakceptować regulamin";
+        } else {
+        komunikat.style.color = "black";
+        komunikat.innerHTML = imie + " " + nazwisko.toUpperCase() + "<br>" + email.toLowerCase() + "<br>" + "Usługa: " + usluga;
+    }
+}
+</script>
+</body>
+</html>
